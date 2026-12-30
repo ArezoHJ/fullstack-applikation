@@ -75,3 +75,13 @@ async function api<T>(path: string, options: RequestInit = {}, token?: string | 
   }
   return data as T;
 }
+
+const emptyForm = (): ProductForm => ({
+  name: '',
+  description: '',
+  price: '',
+  categoryId: '',
+  imageUrl: '',
+  stock: '',
+  featured: false,
+});
