@@ -85,3 +85,32 @@ const emptyForm = (): ProductForm => ({
   stock: '',
   featured: false,
 });
+
+export default function App() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [cart, setCart] = useState<CartLine[]>([]);
+  const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState<string | null>(() => localStorage.getItem('formfynd-token'));
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [sort, setSort] = useState('featured');
+  const [search, setSearch] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [drawer, setDrawer] = useState<'cart' | 'account' | 'admin' | 'auth' | null>(null);
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [authName, setAuthName] = useState('');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [shippingName, setShippingName] = useState('');
+  const [shippingAddress, setShippingAddress] = useState('');
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [checkoutError, setCheckoutError] = useState('');
+  const [productForm, setProductForm] = useState<ProductForm>(emptyForm);
+  const [editingProduct, setEditingProduct] = useState<number | null>(null);
+  const [adminMessage, setAdminMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [mobileMenu, setMobileMenu] = useState(false);
